@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Security Review</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 24px;
+      line-height: 1.5;
+      color: #111827;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    input, button {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    #status-bar {
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f9fafb;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hardened Vault Ledger</h1>
+
+  <div class="controls">
+    <input id="pin-input" type="password" placeholder="PIN (min 4 chars)" />
+    <button id="btn-setup-pin" type="button">Setup PIN</button>
+    <button id="btn-verify-pin" type="button">Verify PIN</button>
+  </div>
+
+  <div class="controls">
+    <input id="actor-input" type="text" placeholder="Actor (e.g. SYS_OP)" />
+    <input id="payload-input" type="text" placeholder="Payload" />
+    <button id="btn-append" type="button">Append Entry</button>
+    <button id="btn-refresh" type="button">Verify &amp; Refresh</button>
+    <button id="btn-audit" type="button">Run Purple-Team Audit</button>
+  </div>
+
+  <div id="status-bar">Ready. Open DevTools Console for detailed logs.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Index</th>
+        <th>Timestamp</th>
+        <th>Actor</th>
+        <th>Payload</th>
+        <th>Hash / Status</th>
+      </tr>
+    </thead>
+    <tbody id="ledger-body"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>
